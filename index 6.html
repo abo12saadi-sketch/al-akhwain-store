@@ -1,0 +1,96 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مركز الأخوين للموبايل</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f8;color:#171717;font:16px Arial,sans-serif;padding-bottom:85px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;background:#f0f0f2;color:#171717;padding:11px}button.primary{background:#ffc400;color:#171717;font-weight:bold}header{background:white;border-bottom:1px solid #e5e5e5;position:sticky;top:0;z-index:5;padding:8px 14px;display:flex;align-items:center;gap:10px}header img{width:62px;height:50px;object-fit:contain}header strong{flex:1}header button{background:#f6f6f8}main{max-width:1100px;margin:auto;padding:14px}.hero{background:linear-gradient(120deg,#151515,#343434);border-radius:22px;color:white;min-height:180px;padding:26px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;border-bottom:5px solid #ffc400}.hero:after{content:'AN';position:absolute;left:10px;bottom:-25px;font-size:120px;font-weight:900;color:#ffc400;opacity:.15;direction:ltr}.hero h1{font-size:clamp(24px,5vw,42px);margin:8px 0;color:#ffc400}.hero p{margin:5px 0;line-height:1.6}.tag{font-size:13px;color:#ddd}.heading{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}.heading h2{margin:0;font-size:23px}.categories{display:flex;gap:9px;overflow:auto;padding:4px 0 10px}.categories button{white-space:nowrap;background:white;border:1px solid #e2e2e2;box-shadow:0 2px 6px #00000008}.categories button:focus{background:#ffc400}#products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}article,section{background:white;border:1px solid #e6e6e8;border-radius:16px;padding:14px}article{position:relative;display:flex;flex-direction:column;gap:7px}article h3{font-size:16px;margin:0}article small{color:#666}article .primary{margin-top:auto}.photo{height:150px;display:grid;place-items:center;cursor:pointer;background:#f7f7f7;border-radius:10px}.photo img{width:100%;height:100%;object-fit:contain}.photo span{font-size:48px}.heart{position:absolute;top:18px;left:18px;z-index:1;background:white;border-radius:50%;padding:6px 10px;font-size:22px}.empty{grid-column:1/-1;text-align:center;color:#777;background:white;padding:30px;border-radius:15px}section{margin:12px 0}input,select,textarea{display:block;width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;margin:7px 0;background:white;color:#171717}nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:white;box-shadow:0 -2px 14px #0002;display:flex;justify-content:space-around;padding:8px 3px max(8px,env(safe-area-inset-bottom));gap:2px}nav button{background:white;font-size:12px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;gap:3px}nav b{font-size:22px;color:#9c7200}#msg{position:fixed;top:65px;left:12px;right:12px;background:#222;color:white;padding:14px;border-radius:12px;z-index:20;box-shadow:0 3px 12px #0003} [hidden]{display:none!important}@media(min-width:700px){#products{grid-template-columns:repeat(4,minmax(0,1fr))}.photo{height:200px}}
+</style></head><body><header><img src="logo.jpg" alt="لوكو الأخوين"><strong>مركز الأخوين للموبايل</strong><button onclick="openSearch()">🔍</button></header><main><div id="msg" hidden></div><div class="hero"><span class="tag">مركز الأخوين للموبايل</span><h1>عالم الموبايلات والإكسسوارات</h1><p>أسعار منافسة • خدمة مميزة</p></div><div class="heading"><h2>الأقسام</h2></div><div class="categories" id="categoryBar"></div><section id="filters" hidden><h3>الأقسام</h3><select id="cat" onchange="render()"></select></section><section id="search" hidden><input id="q" placeholder="ابحث عن منتج" oninput="render()"></section><section id="quickFilters"><label>الشركة</label><select id="brand" onchange="models();render()"></select><label>الموديل</label><select id="model" onchange="render()"></select></section><div class="heading" id="catalog"><h2>المنتجات</h2><button onclick="toggle('filters')">تصفية</button></div><div id="products"></div>
+<section id="detail" hidden></section><section id="cart" hidden></section><section id="account" hidden><h2>حساب الزبون</h2><input id="email" type="email" placeholder="الإيميل"><input id="pass" type="password" placeholder="كلمة السر"><button class="primary" onclick="login(false)">دخول</button><button onclick="login(true)">إنشاء حساب</button><button onclick="logout()">خروج</button><div id="history"></div></section>
+<section id="admin" hidden><h2>لوحة الإدارة</h2><select id="kind" onchange="resetForm();adminList()"><option value="product">المنتجات</option><option value="category">الأقسام</option><option value="brand">الشركات</option><option value="model">الموديلات</option><option value="shipping">أجور التوصيل</option></select><input id="aname" placeholder="الاسم"><input id="price" type="number" placeholder="السعر بالدينار"><input id="acat" list="categoryNames" placeholder="اسم القسم"><datalist id="categoryNames"></datalist><input id="abrand" placeholder="اسم الشركة"><input id="amodel" placeholder="اسم الموديل"><input id="colors" placeholder="الألوان مفصولة بفاصلة"><textarea id="desc" placeholder="التفاصيل"></textarea><input id="photo" type="file" accept="image/*"><label><input type="checkbox" id="active" checked style="width:auto;display:inline"> ظاهر للبيع</label><button class="primary" onclick="save()">حفظ</button><button onclick="resetForm()">جديد</button><div id="alist"></div><h3>الطلبات</h3><div id="orders"></div></section></main>
+<nav><button onclick="home()"><b>⌂</b>الرئيسية</button><button onclick="home();toggle('filters');$('filters').scrollIntoView()"><b>▦</b>الأقسام</button><button onclick="favorites()"><b>♡</b>المفضلة</button><button onclick="show('cart')"><b>♧</b>السلة <span id="count">0</span></button><button onclick="show('account')"><b>♙</b>حسابي</button><button id="adminbtn" hidden onclick="show('admin')"><b>⚙</b>الإدارة</button></nav><script src="config.js"></script><script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let token=localStorage.getItem('token'),refresh=localStorage.getItem('refresh'),user=null,admin=false,cat=[],cart=JSON.parse(localStorage.getItem('cart')||'[]'),edit=null;
+function msg(s){$('msg').textContent=s;$('msg').hidden=false;setTimeout(()=>{$('msg').hidden=true},6500)}function toggle(id){$(id).hidden=!$(id).hidden}function show(id){['detail','cart','account','admin'].forEach(x=>$(x).hidden=x!==id);if(id==='cart')drawCart();if(id==='account')historyLoad();if(id==='admin')adminList();$(id).scrollIntoView()}
+async function req(path,opts={}){let r=await fetch(SUPA_URL+path,{...opts,headers:{apikey:SUPA_KEY,Authorization:'Bearer '+(token||SUPA_KEY),'Content-Type':'application/json',...opts.headers}});let t=await r.text();let d;try{d=JSON.parse(t)}catch{d=t}if(!r.ok)throw Error(d.message||d.msg||d.error_description||t);return d}const post=(p,d)=>req(p,{method:'POST',body:JSON.stringify(d)});function fail(e){msg('خطأ: '+e.message)}
+async function session(d){token=d.access_token;refresh=d.refresh_token;localStorage.setItem('token',token);localStorage.setItem('refresh',refresh);await identity()}
+async function identity(){if(!token)return;try{user=await req('/auth/v1/user');admin=await post('/rest/v1/rpc/is_admin',{});$('adminbtn').hidden=!admin}catch(e){if(refresh){try{await session(await post('/auth/v1/token?grant_type=refresh_token',{refresh_token:refresh}));return}catch{}}logout()}}
+async function login(sign){try{let d=await post('/auth/v1/'+(sign?'signup':'token?grant_type=password'),{email:$('email').value,password:$('pass').value});if(d.access_token){await session(d);msg('تم الدخول');historyLoad()}else msg('راجع بريدك لتأكيد الحساب')}catch(e){fail(e)}}
+function google(){location.href=SUPA_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.href.split('#')[0])}function logout(){token=refresh=user=null;admin=false;localStorage.removeItem('token');localStorage.removeItem('refresh');$('adminbtn').hidden=true;msg('تم الخروج');$('history').innerHTML=''}
+function categoryNames(){
+let rows=cat.filter(x=>x.kind==='category').map(x=>x.name);
+return [...new Set([...(rows.length?rows:['موبايلات','كفرات','لزكات','سماعات']),...cat.filter(x=>x.kind==='product').map(x=>x.data?.category)].filter(Boolean))];
+}
+function drawCategories(){
+let names=categoryNames();
+$('categoryBar').innerHTML='<button onclick="chooseCat(\'\')">الكل</button>'+names.map((n,i)=>`<button data-cat="${i}">${esc(n)}</button>`).join('');
+$('categoryBar').querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>chooseCat(names[Number(b.dataset.cat)]));
+$('categoryNames').innerHTML=names.map(n=>`<option value="${esc(n)}"></option>`).join('');
+}
+async function load(){
+let selected=$('cat').value;
+cat=await req('/rest/v1/catalog?select=*&order=name');
+let opts=(kind,first)=>'<option value="">'+first+'</option>'+cat.filter(x=>x.kind===kind).map(x=>'<option>'+esc(x.name)+'</option>').join('');
+$('cat').innerHTML='<option value="">كل الأقسام</option>'+categoryNames().map(n=>`<option>${esc(n)}</option>`).join('');
+if(categoryNames().includes(selected))$('cat').value=selected;
+let brands=[...new Set(cat.filter(x=>x.kind==='brand').map(x=>x.name).concat(cat.filter(x=>x.kind==='product').map(x=>x.data?.brand)).filter(Boolean))];
+$('brand').innerHTML='<option value="">كل الشركات</option>'+brands.map(n=>`<option>${esc(n)}</option>`).join('');drawCategories();models();render();
+}
+function models(){
+let b=$('brand').value;
+let names=[...new Set(cat.filter(x=>x.kind==='model'&&(!b||x.data?.brand===b)).map(x=>x.name).concat(cat.filter(x=>x.kind==='product'&&(!b||x.data?.brand===b)).map(x=>x.data?.model)).filter(Boolean))];
+$('model').innerHTML='<option value="">كل الموديلات</option>'+names.map(n=>`<option>${esc(n)}</option>`).join('');
+}
+function render(){let a=cat.filter(x=>x.kind==='product'&&x.data.active!==false&&(!$('cat').value||x.data.category===$('cat').value)&&(!$('brand').value||x.data.brand===$('brand').value)&&(!$('model').value||x.data.model===$('model').value)&&x.name.toLowerCase().includes($('q').value.toLowerCase()));$('products').innerHTML=a.map(x=>`<article><button class="heart" onclick="favorite('${x.id}')">${favs.includes(x.id)?'♥':'♡'}</button><div class="photo" onclick="detail('${x.id}')">${x.data.image?`<img src="${esc(x.data.image)}" alt="">`:'<span>📱</span>'}</div><small>${esc(x.data.category||'موبايلات')}</small><h3>${esc(x.name)}</h3><strong>${Number(x.data.price||0).toLocaleString('en-US')} د.ع</strong><button class="primary" onclick="detail('${x.id}')">عرض المنتج</button></article>`).join('')||'<div class="empty">ماكو منتجات معروضة حالياً.</div>';count()}
+let favs=JSON.parse(localStorage.getItem('favs')||'[]');function favorite(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('favs',JSON.stringify(favs));render()}function favorites(){show('detail');$('detail').innerHTML='<h2>المفضلة</h2>'+cat.filter(x=>favs.includes(x.id)).map(x=>`<p><button onclick="detail('${x.id}')">${esc(x.name)}</button></p>`).join('')||'المفضلة فارغة'}
+function detail(id){let x=cat.find(x=>x.id===id);show('detail');$('detail').innerHTML=`<h2>${esc(x.name)}</h2>${x.data.image?`<img style="max-width:100%;height:180px" src="${esc(x.data.image)}">`:''}<p>${esc(x.data.desc)}</p><p>${esc(x.data.price)} د.ع</p><select id="color">${(x.data.colors||'').split(',').map(c=>'<option>'+esc(c)+'</option>').join('')}</select><button onclick="add('${id}')">أضف للسلة</button><button onclick="this.parentElement.hidden=true">إغلاق</button>`}
+function add(id){cart.push({id,qty:1,color:$('color').value});persist();msg('انضاف للسلة')}
+function persist(){localStorage.setItem('cart',JSON.stringify(cart));count()}function count(){$('count').textContent=cart.reduce((a,x)=>a+x.qty,0)}function drawCart(){$('cart').innerHTML='<h2>السلة</h2>'+cart.map((x,i)=>`<p>${esc(cat.find(p=>p.id===x.id)?.name)} ${esc(x.color)} <input style="width:70px" type="number" min="1" max="99" value="${x.qty}" onchange="cart[${i}].qty=Math.max(1,Math.min(99,Number(this.value)||1));persist();drawCart()"><button onclick="cart.splice(${i},1);persist();drawCart()">حذف</button></p>`).join('')+'<h3>إتمام الطلب</h3><p>الدفع عند الاستلام. أجور التوصيل تضاف حسب المحافظة.</p><input id="cn" placeholder="الاسم الكامل"><input id="cp" type="tel" placeholder="رقم الهاتف"><select id="cv"><option value="">المحافظة</option>'+['بغداد','البصرة','نينوى','أربيل','النجف','كربلاء','بابل','كركوك','الأنبار','ديالى','صلاح الدين','واسط','ميسان','ذي قار','المثنى','القادسية','دهوك','السليمانية','حلبجة'].map(x=>`<option value="${x}">${x}</option>`).join('')+'</select><textarea id="ca" placeholder="المنطقة والعنوان وأقرب نقطة دالة"></textarea><button class="primary" onclick="checkout()">تأكيد الطلب</button><button onclick="whatsapp()">إرسال بالواتساب</button>'}
+async function checkout(){if(!user){show('account');msg('سجل دخول أولاً لإكمال الطلب');return}try{let c={name:$('cn').value,phone:$('cp').value,province:$('cv').value,address:$('ca').value};if(!Object.values(c).every(Boolean))throw Error('املأ المعلومات');let id=await post('/rest/v1/rpc/place_order',{customer:c,cart});cart=[];persist();show('account');msg('تم الطلب: '+id)}catch(e){fail(e)}}
+async function historyLoad(){if(!user)return;try{let a=await req('/rest/v1/orders?select=*&order=created_at.desc');$('history').innerHTML='<h3>طلباتي</h3>'+a.map(x=>`<p>${esc(x.id)} — ${esc(x.status)} — ${esc(x.total)} د.ع</p>`).join('')}catch(e){fail(e)}}
+function resetForm(){edit=null;['aname','price','acat','abrand','amodel','colors','desc','photo'].forEach(i=>$(i).value='');$('active').checked=true}
+function adminList(){if(!admin)return;
+if($('kind').value==='category'){
+let names=categoryNames();
+$('alist').innerHTML=names.map((n,i)=>`<p>${esc(n)} <button onclick="renameCategory(${i})">تغيير الاسم</button><button onclick="removeCategory(${i})">حذف</button></p>`).join('');
+}else $('alist').innerHTML=cat.filter(x=>x.kind===$('kind').value).map(x=>`<p>${esc(x.name)} <button onclick="modify('${x.id}')">تعديل</button><button onclick="del('${x.id}')">حذف</button></p>`).join('');
+orderList();
+}
+async function seedCategories(){
+let names=categoryNames(), existing=cat.filter(x=>x.kind==='category').map(x=>x.name);
+for(let n of names)if(!existing.includes(n))await post('/rest/v1/catalog',{kind:'category',name:n,data:{}});
+await load();
+}
+async function renameCategory(i){
+let old=categoryNames()[i];if(!old)return;
+let n=prompt('الاسم الجديد للقسم',old)?.trim();if(!n||n===old)return;
+if(categoryNames().includes(n)){msg('هذا القسم موجود');return}
+try{
+await seedCategories();
+let row=cat.find(x=>x.kind==='category'&&x.name===old);
+for(let p of cat.filter(x=>x.kind==='product'&&x.data?.category===old))
+await req('/rest/v1/catalog?id=eq.'+p.id,{method:'PATCH',body:JSON.stringify({data:{...p.data,category:n}})});
+await req('/rest/v1/catalog?id=eq.'+row.id,{method:'PATCH',body:JSON.stringify({name:n})});
+await load();adminList();msg('تم تغيير اسم القسم ومنتجاته');
+}catch(e){fail(e);await load();adminList()}
+}
+async function removeCategory(i){
+let n=categoryNames()[i];if(!n)return;
+if(cat.some(x=>x.kind==='product'&&x.data?.category===n)){msg('انقل منتجات القسم أولاً قبل حذفه');return}
+if(categoryNames().length<=1){msg('لازم يبقى قسم واحد على الأقل');return}
+if(!confirm('حذف القسم؟'))return;
+try{await seedCategories();let r=cat.find(x=>x.kind==='category'&&x.name===n);
+await req('/rest/v1/catalog?id=eq.'+r.id,{method:'DELETE'});await load();adminList();msg('تم حذف القسم');
+}catch(e){fail(e)}
+}
+function modify(id){let x=cat.find(x=>x.id===id);edit=id;let d=x.data;Object.entries({aname:x.name,price:d.price,acat:d.category,abrand:d.brand,amodel:d.model,colors:d.colors,desc:d.desc}).forEach(([k,v])=>$(k).value=v??'');$('active').checked=d.active!==false;$('aname').scrollIntoView()}
+async function save(){try{if(!admin)throw Error('غير مصرح');let old=cat.find(x=>x.id===edit),d={...old?.data,price:Number($('price').value),category:$('acat').value,brand:$('abrand').value,model:$('amodel').value,colors:$('colors').value,desc:$('desc').value,active:$('active').checked};let f=$('photo').files[0];if(f){let path=crypto.randomUUID()+'.'+f.name.split('.').pop();await req('/storage/v1/object/product-images/'+path,{method:'POST',body:f,headers:{'Content-Type':f.type}});d.image=SUPA_URL+'/storage/v1/object/public/product-images/'+path}let body={kind:$('kind').value,name:$('aname').value,data:d};if(!body.name)throw Error('اكتب الاسم');
+if(body.kind==='category'&&!edit){
+body.name=body.name.trim();if(!body.name)throw Error('اكتب الاسم');
+if(categoryNames().includes(body.name))throw Error('القسم موجود');
+await seedCategories();
+}
+if(edit)await req('/rest/v1/catalog?id=eq.'+edit,{method:'PATCH',body:JSON.stringify(body)});else await post('/rest/v1/catalog',body);resetForm();await load();adminList();msg('تم الحفظ')}catch(e){fail(e)}}
+async function del(id){if(!confirm('حذف العنصر؟'))return;try{await req('/rest/v1/catalog?id=eq.'+id,{method:'DELETE'});await load();adminList()}catch(e){fail(e)}}
+async function orderList(){try{let a=await req('/rest/v1/orders?select=*&order=created_at.desc');$('orders').innerHTML=a.map(x=>`<section><p>${esc(x.id)}</p><p>${esc(JSON.stringify(x.customer))}</p><p>${esc(JSON.stringify(x.items))}</p><p>${esc(x.total)} د.ع</p><select onchange="statusSet('${x.id}',this.value)">${['جديد','قيد التجهيز','قيد التوصيل','مكتمل','ملغي'].map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></section>`).join('')}catch(e){fail(e)}}async function statusSet(id,status){try{await req('/rest/v1/orders?id=eq.'+id,{method:'PATCH',body:JSON.stringify({status})})}catch(e){fail(e)}}
+(async()=>{if(SUPA_URL.includes('YOUR_PROJECT')){msg('المتجر بانتظار ربط قاعدة البيانات. لوحة الإدارة وتسجيل الدخول غير مفعّلة بعد.');render();return}try{let h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')){history.replaceState(null,'',location.pathname);await session(Object.fromEntries(h))}else await identity();await load()}catch(e){fail(e)}})();
+
+function home(){['detail','cart','account','admin'].forEach(x=>$(x).hidden=true);$('filters').hidden=true;$('search').hidden=true;$('cat').value='';$('q').value='';$('brand').value='';models();render();window.scrollTo(0,0)}
+function openSearch(){$('search').hidden=false;$('q').focus();$('search').scrollIntoView()}
+function chooseCat(n){$('cat').value=n;$('brand').value='';models();$('q').value='';render();$('quickFilters').scrollIntoView()}
+function whatsapp(){let lines=cart.map(x=>{let p=cat.find(y=>y.id===x.id);return p?`${p.name} × ${x.qty} ${x.color||''} - ${p.data.price} د.ع`:''}).filter(Boolean);if(!lines.length){msg('السلة فارغة');return}window.open('https://wa.me/9647753252577?text='+encodeURIComponent('طلب من مركز الأخوين:\n'+lines.join('\n')),'_blank','noopener')}
+</script></body></html>
